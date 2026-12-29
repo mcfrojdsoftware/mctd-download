@@ -142,7 +142,7 @@ Tv:n visar tid, mörkar, nästa nivå, nästa paus, spelare kvar, prispott, pris
 
 ### Begärd time
 
-*Från version 0.1.13.* Om någon begär time trycker du på **Begär time**. Alla kopplade skärmar visar en nedräkning på 60 sekunder. De sista tio sekunderna blir den röd och pulserar. När tiden är ute försvinner den efter tre sekunder. **Avbryt time** tar bort den direkt. Turneringsklockan fortsätter som vanligt under tiden.
+Om någon begär time trycker du på **Begär time**. Alla kopplade skärmar visar en nedräkning på 60 sekunder. På turneringsklockan ligger den på prisernas plats, så att klockan och mörkarna syns hela tiden. De sista tio sekunderna blir den röd och pulserar. Datorn plingar när nedräkningen startar och när tio sekunder är kvar. När tiden är ute försvinner den efter tre sekunder. **Avbryt time** tar bort den direkt. Turneringsklockan fortsätter som vanligt under tiden.
 
 | 60 till 11 sekunder | Sista 10 sekunderna |
 |---|---|
