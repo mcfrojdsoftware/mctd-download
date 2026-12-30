@@ -94,7 +94,7 @@ Tv:n känns igen nästa gång den startas, så du behöver bara koppla den en g�
 
 ### Inställningar för en skärm
 
-Välj **Inställningar** bredvid skärmens namn för att byta namn på den, ta bort den eller ändra bilden. Klipper tv:n bort kanterna minskar du **Bildstorlek** tills allt syns. *Från version 0.1.16.*
+Välj **Inställningar** bredvid skärmens namn för att byta namn på den, ta bort den eller ändra bilden. Klipper tv:n bort kanterna minskar du **Bildstorlek** tills allt syns.
 
 ![Inställningar för en skärm](bilder/dator-enhet.jpg)
 
@@ -120,7 +120,7 @@ Enheten måste vara på samma nätverk som datorn.
 
 Under **Kopplade enheter** och [**Inställningar**](#inställningar-för-en-skärm) ser du enhetens nätverk, adress, processor, minne och temperatur. Där kan du också byta upplösning, starta om enheten eller stänga av den. En avstängd enhet startas genom att dra ur strömmen och sätta i den igen.
 
-**Uppdatera enheten** *(från version 0.1.17)*
+**Uppdatera enheten**
 
 Nya versioner av McTD-tv följer med när du uppdaterar McTD på datorn. Då står det "uppdatering finns" vid skärmen under **Kopplade enheter**.
 
@@ -132,7 +132,7 @@ Enheten behöver inte internet. Fungerar inte den nya versionen går enheten til
 
 **Bra att veta**
 - Du kan skriva in wifi i förväg i filen `mctd.txt`, som syns på minneskortet i Windows.
-- Bilden är 1920 × 1080 från början. Ser den utdragen ut väljer du en annan **Upplösning** under Inställningar. Det kräver version 0.1.16 på både datorn och minneskortet.
+- Bilden är 1920 × 1080 från början. Ser den utdragen ut väljer du en annan **Upplösning** under Inställningar.
 - Är skärmen svart redan från start skriver du skärmens upplösning på raden `upplösning` i `mctd.txt`, till exempel `1280x1024`.
 - McTD-tv bygger på [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/) med programpaket från Debian och Raspberry Pi, bland annat Chromium. De har egna licenser, som finns i `/usr/share/doc` på kortet, och källkoden finns i Debians och Raspberry Pi:s paketarkiv.
 
@@ -236,9 +236,9 @@ Bilderna kan vara JPG, PNG, GIF eller WebP. Liggande bilder i formatet 16:9 fyll
 
 ## Uppdatera
 
-*Från version 0.1.13* letar McTD själv efter nya versioner när programmet startar och sedan två gånger om dygnet. Finns det en ny syns det i programmet. Öppna **Inställningar** på datorn och välj **Hämta och installera**. McTD stängs, uppdateras och öppnas igen, och tv-apparaterna ansluter av sig själva. Det går inte att uppdatera medan klockan går.
+McTD letar själv efter nya versioner när programmet startar och sedan två gånger om dygnet. Finns det en ny syns det i programmet. Öppna **Inställningar** på datorn och välj **Hämta och installera**. McTD stängs, uppdateras och öppnas igen, och tv-apparaterna ansluter av sig själva. Det går inte att uppdatera medan klockan går.
 
-Har du en äldre version laddar du ner och kör den senaste installationsfilen. Turneringar, bilder och inställningar finns kvar i båda fallen.
+Har du en äldre version än 0.1.13 laddar du ner och kör den senaste installationsfilen. Turneringar, bilder och inställningar finns kvar i båda fallen.
 
 ## Om något krånglar
 
@@ -253,7 +253,7 @@ Har du en äldre version laddar du ner och kör den senaste installationsfilen. 
 
 ## Dina uppgifter
 
-Turneringar, bilder och inställningar sparas bara på din dator. McTD har inga konton. Från version 0.1.13 frågar programmet GitHub om det finns en ny version. Inget om klubben skickas med.
+Turneringar, bilder och inställningar sparas bara på din dator. McTD har inga konton. Programmet frågar GitHub om det finns en ny version. Inget om klubben skickas med.
 
 ## Fel och önskemål
 
