@@ -120,11 +120,20 @@ Enheten måste vara på samma nätverk som datorn.
 
 Under **Kopplade enheter** och [**Inställningar**](#inställningar-för-en-skärm) ser du enhetens nätverk, adress, processor, minne och temperatur. Där kan du också byta upplösning, starta om enheten eller stänga av den. En avstängd enhet startas genom att dra ur strömmen och sätta i den igen.
 
+**Uppdatera enheten** *(från version 0.1.17)*
+
+Nya versioner av McTD-tv följer med när du uppdaterar McTD på datorn. Då står det "uppdatering finns" vid skärmen under **Kopplade enheter**.
+
+1. Stoppa klockan om den går.
+2. Välj **Inställningar** bredvid skärmens namn och sedan **Uppdatera**.
+3. Vänta tills uppdateringen är klar, och dra inte ur strömmen. Tv:n tappar bilden en kort stund.
+
+Enheten behöver inte internet. Fungerar inte den nya versionen går enheten tillbaka till den förra. Har minneskortet en äldre version än 0.1.17 behöver det skrivas om en gång först. Raspberry Pi OS och Chromium uppdateras inte på det här sättet, utan när du skriver om kortet.
+
 **Bra att veta**
 - Du kan skriva in wifi i förväg i filen `mctd.txt`, som syns på minneskortet i Windows.
 - Bilden är 1920 × 1080 från början. Ser den utdragen ut väljer du en annan **Upplösning** under Inställningar. Det kräver version 0.1.16 på både datorn och minneskortet.
 - Är skärmen svart redan från start skriver du skärmens upplösning på raden `upplösning` i `mctd.txt`, till exempel `1280x1024`.
-- McTD-tv uppdaterar inte sig själv. En ny version betyder att kortet skrivs om.
 - McTD-tv bygger på [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/) med programpaket från Debian och Raspberry Pi, bland annat Chromium. De har egna licenser, som finns i `/usr/share/doc` på kortet, och källkoden finns i Debians och Raspberry Pi:s paketarkiv.
 
 ## Styr från mobilen
