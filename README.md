@@ -92,6 +92,12 @@ Installationen öppnar datorns brandvägg för McTD, men bara för enheter på d
 
 Tv:n känns igen nästa gång den startas, så du behöver bara koppla den en gång. Du byter innehåll i listan bredvid skärmens namn.
 
+### Inställningar för en skärm
+
+Välj **Inställningar** bredvid skärmens namn för att byta namn på den, ta bort den eller ändra bilden. Klipper tv:n bort kanterna minskar du **Bildstorlek** tills allt syns. *Från version 0.1.16.*
+
+![Inställningar för en skärm](bilder/dator-enhet.jpg)
+
 **Bra att göra på tv:n**
 - Spara adressen som bokmärke eller startsida, så slipper du skriva den igen.
 - Stäng av skärmsläckaren och automatisk avstängning.
@@ -112,11 +118,12 @@ Med McTD-tv blir en Raspberry Pi en färdig tv-enhet. Den startar direkt i helsk
 
 Enheten måste vara på samma nätverk som datorn.
 
-Under **Kopplade enheter** ser du enhetens namn, adress, processor, minne och temperatur. Där kan du också starta om den eller stänga av den. En avstängd enhet startas genom att dra ur strömmen och sätta i den igen. *Från version 0.1.15.*
+Under **Kopplade enheter** och [**Inställningar**](#inställningar-för-en-skärm) ser du enhetens nätverk, adress, processor, minne och temperatur. Där kan du också byta upplösning, starta om enheten eller stänga av den. En avstängd enhet startas genom att dra ur strömmen och sätta i den igen.
 
 **Bra att veta**
 - Du kan skriva in wifi i förväg i filen `mctd.txt`, som syns på minneskortet i Windows.
-- Bilden är alltid 1920 × 1080. På en skärm som inte är 16:9 dras den ut.
+- Bilden är 1920 × 1080 från början. Ser den utdragen ut väljer du en annan **Upplösning** under Inställningar. Det kräver version 0.1.16 på både datorn och minneskortet.
+- Är skärmen svart redan från start skriver du skärmens upplösning på raden `upplösning` i `mctd.txt`, till exempel `1280x1024`.
 - McTD-tv uppdaterar inte sig själv. En ny version betyder att kortet skrivs om.
 - McTD-tv bygger på [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/) med programpaket från Debian och Raspberry Pi, bland annat Chromium. De har egna licenser, som finns i `/usr/share/doc` på kortet, och källkoden finns i Debians och Raspberry Pi:s paketarkiv.
 
