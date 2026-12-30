@@ -136,6 +136,13 @@ Enheten behöver inte internet. Fungerar inte den nya versionen går enheten til
 - Är skärmen svart redan från start skriver du skärmens upplösning på raden `upplösning` i `mctd.txt`, till exempel `1280x1024`.
 - McTD-tv bygger på [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/) med programpaket från Debian och Raspberry Pi, bland annat Chromium. De har egna licenser, som finns i `/usr/share/doc` på kortet, och källkoden finns i Debians och Raspberry Pi:s paketarkiv.
 
+### När skärmarna är på dygnet runt
+
+- Pi:n behöver ingen daglig omstart. *Från version 1.1.0* startas bara webbläsaren om, en gång per natt mellan klockan 05 och 06 när turneringsklockan står still.
+- Ge Pi:n egen ström, inte från tv:ns usb-port.
+- Slår tv:n på sig själv när Pi:n startar? Stäng av HDMI-styrningen i tv:ns inställningar. Den heter ofta CEC, Anynet+, Simplink eller Bravia Sync.
+- Slå på **Starta med Windows** under Inställningar i McTD, så att programmet öppnas igen när datorn har startat om och någon har loggat in.
+
 ## Styr från mobilen
 
 <img src="bilder/mobil-klocka.jpg" width="300" alt="Klockan i mobilen">
@@ -221,7 +228,9 @@ Välj mellan två bakgrunder eller ladda upp en egen bild.
 
 Skapa ett eller flera bildspel med egna bilder och välj hur länge varje bild visas. Turneringsklockan och high hand kan vara med i samma bildspel. Klockan hoppas över när ingen turnering är vald.
 
-Bilderna kan vara JPG, PNG, GIF eller WebP. Liggande bilder i formatet 16:9 fyller hela skärmen. Stora bilder förminskas automatiskt.
+Bilderna kan vara JPG, PNG, GIF eller WebP. Liggande bilder i formatet 16:9 fyller hela skärmen. Stora bilder som du laddar upp förminskas automatiskt.
+
+**Bild från adress** hämtar en bild från en webbadress, till exempel `http://192.168.1.60/bilder/schema.jpg`. Datorn hämtar den på nytt var femte minut, så byts bilden ut på samma adress visas alltid den senaste. Svarar adressen inte visas den förra bilden. *Från version 1.1.0.*
 
 ## Inställningar
 
@@ -233,6 +242,7 @@ Bilderna kan vara JPG, PNG, GIF eller WebP. Liggande bilder i formatet 16:9 fyll
 - **Varning för lokalens larm:** påminner på skärmarna och med ljud vid ett klockslag du väljer. Avstängd från början.
 - **Ljud:** slå av och på, och lyssna på alla meddelanden.
 - **Utseende:** mörkt eller ljust för varje enhet.
+- **Starta med Windows:** öppnar McTD när någon loggar in på datorn. Avstängt från början. *Från version 1.1.0.*
 
 ## Uppdatera
 
