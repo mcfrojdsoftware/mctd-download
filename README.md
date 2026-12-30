@@ -4,6 +4,8 @@ Pokerklocka, high hand och bildspel på klubbens tv-apparater. Programmet körs 
 
 **[Ladda ner McTD för Windows](https://github.com/mcfrojdsoftware/mctd-download/releases/latest/download/McTD-setup.exe)** (gratis)
 
+Till tv:n, om du vill: **[Ladda ner McTD-tv för Raspberry Pi](https://github.com/mcfrojdsoftware/mctd-download/releases/latest/download/McTD-tv.img.xz)** (cirka 725 MB)
+
 ![Turneringsklockan på en tv](bilder/tv-klocka.jpg)
 
 ## Innehåll
@@ -12,6 +14,7 @@ Pokerklocka, high hand och bildspel på klubbens tv-apparater. Programmet körs 
 - [Vad du behöver](#vad-du-behöver)
 - [Installera McTD](#installera-mctd)
 - [Anslut en tv](#anslut-en-tv)
+- [Raspberry Pi som tv-enhet](#raspberry-pi-som-tv-enhet)
 - [Styr från mobilen](#styr-från-mobilen)
 - [Turneringsklocka](#turneringsklocka)
 - [High hand](#high-hand)
@@ -54,7 +57,9 @@ McTD behöver inte internet för att fungera, bara ett nätverk som alla enheter
 | Annan tv eller låda med Google TV eller Android TV | TV Bro | Nej, men bör fungera likadant |
 | Amazon Fire TV | Webbläsaren Silk | Nej |
 | Samsung eller LG med inbyggd webbläsare | Den inbyggda webbläsaren | Nej. Mycket gamla modeller kan sakna stöd. |
-| Liten dator eller Raspberry Pi | En vanlig webbläsare i helskärm | Nej, men bör fungera |
+| Raspberry Pi 3 | [McTD-tv](#raspberry-pi-som-tv-enhet), som hittar datorn själv | Ja |
+| Raspberry Pi 4, 5 eller Zero 2 W | [McTD-tv](#raspberry-pi-som-tv-enhet) | Nej. Zero 2 W har lite minne och kan vara för långsam. |
+| Liten dator | En vanlig webbläsare i helskärm | Nej, men bör fungera |
 | Tv eller projektor med HDMI till McTD-datorn | Använd [klockfönstret](#fönster-på-en-extra-skärm), ingen webbläsare behövs | Delvis |
 
 Har du ingen smart tv är en billig tv-låda med Google TV i HDMI-uttaget den enklaste vägen.
@@ -90,6 +95,30 @@ Tv:n känns igen nästa gång den startas, så du behöver bara koppla den en g�
 **Bra att göra på tv:n**
 - Spara adressen som bokmärke eller startsida, så slipper du skriva den igen.
 - Stäng av skärmsläckaren och automatisk avstängning.
+
+## Raspberry Pi som tv-enhet
+
+Med McTD-tv blir en Raspberry Pi en färdig tv-enhet. Den startar direkt i helskärm och letar själv upp datorn, så du behöver inte skriva någon adress på tv:n.
+
+**Förbered minneskortet**
+1. Ladda ner [McTD-tv.img.xz](https://github.com/mcfrojdsoftware/mctd-download/releases/latest/download/McTD-tv.img.xz). Du behöver inte packa upp filen.
+2. Öppna [Raspberry Pi Imager](https://www.raspberrypi.com/software/) och välj **Use custom** och filen. Välj ett minneskort på minst 8 GB. Allt på kortet raderas.
+3. Hoppa över Imagers egna inställningar. De används inte.
+
+**Starta**
+1. Sätt i kortet och koppla in HDMI och ström. Första starten tar lite längre tid.
+2. **Med nätverkskabel** behövs inget mer. **Utan kabel** visar tv:n efter en stund en QR-kod. Skanna den med mobilen och välj klubbens wifi på sidan som öppnas.
+3. När enheten har hittat McTD visas den vanliga koden. [Koppla tv:n](#anslut-en-tv) som vanligt.
+
+Enheten måste vara på samma nätverk som datorn.
+
+Under **Kopplade enheter** ser du enhetens namn, adress, processor, minne och temperatur. Där kan du också starta om den eller stänga av den. En avstängd enhet startas genom att dra ur strömmen och sätta i den igen. *Från version 0.1.15.*
+
+**Bra att veta**
+- Du kan skriva in wifi i förväg i filen `mctd.txt`, som syns på minneskortet i Windows.
+- Bilden är alltid 1920 × 1080. På en skärm som inte är 16:9 dras den ut.
+- McTD-tv uppdaterar inte sig själv. En ny version betyder att kortet skrivs om.
+- McTD-tv bygger på [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/) med programpaket från Debian och Raspberry Pi, bland annat Chromium. De har egna licenser, som finns i `/usr/share/doc` på kortet, och källkoden finns i Debians och Raspberry Pi:s paketarkiv.
 
 ## Styr från mobilen
 
@@ -203,6 +232,7 @@ Har du en äldre version laddar du ner och kör den senaste installationsfilen. 
 | Tv:n hittade sidan förut men inte nu | Datorns adress kan ha ändrats. Jämför med adressen under Kopplade enheter. |
 | Tv:n visar "Ingen kontakt med datorn" | McTD är stängt, datorn sover eller nätverket är nere. Tv:n ansluter själv när kontakten är tillbaka. |
 | Klockan står still när McTD har startats om | Det är meningen. Kontrollera tiden och tryck på Starta klockan. |
+| Raspberry Pi visar "Söker efter McTD" | Starta McTD på datorn och kontrollera att båda är på samma nätverk. Hjälper det inte, skriv datorns adress på raden `adress` i `mctd.txt` på minneskortet. |
 | Inget ljud | Kontrollera vilken ljudutgång som är vald i Windows och att ljudet är på under Inställningar. |
 
 ## Dina uppgifter
